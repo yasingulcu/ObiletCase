@@ -34,7 +34,7 @@ public class HomeController : Controller
     {
         try
         {
-            // Session oluştur
+            // Session varsa dön yoksa oluştur.
             var (sessionId, deviceId) = await _sessionService.GetOrCreateSessionAsync(HttpContext);
 
             if (string.IsNullOrEmpty(sessionId))
@@ -55,7 +55,7 @@ public class HomeController : Controller
             var viewModel = new SearchViewModel
             {
                 Locations = locations,
-                SelectedDate = DateTime.Now.AddDays(1) // Yarın
+                SelectedDate = DateTime.Now.AddDays(1) // Yarın. LocalStorage boşken devreye girer.
             };
 
             return View(viewModel);

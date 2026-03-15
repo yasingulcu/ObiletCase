@@ -5,7 +5,7 @@ namespace ObiletCase.Models.RequestModels;
 public class GetSessionRequest
 {
     [JsonPropertyName("type")]
-    public int Type { get; set; } = 1; // 1=web
+    public int Type { get; set; } = 7;
 
     [JsonPropertyName("connection")]
     public Connection Connection { get; set; } = new();
